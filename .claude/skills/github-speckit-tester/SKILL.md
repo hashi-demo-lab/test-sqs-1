@@ -1,0 +1,49 @@
+---
+name: github-speckit-tester
+description: Test harness for executing Speckit workflows non-interactively using subagents. Use when you need to test the complete Speckit pipeline (Phase 0 → Phase 3) or individual phases, validate artifact generation across all commands, automate testing of specification-to-implementation workflows, or verify cross-phase consistency. This skill orchestrates the execution of all Speckit commands in order without user intervention.
+---
+
+# GitHub Speckit Tester
+
+A comprehensive test harness for validating the Speckit workflow system by executing all phases non-interactively using subagents. After each phase clear the context using /clear
+
+## Overview
+
+This skill provides automated testing capabilities for the complete Speckit pipeline, executing all commands in sequence from specification to implementation without requiring user interaction.
+
+## Core Concepts
+
+### Non-Interactive Execution
+
+All Speckit commands must be executed without user intervention:
+- Automatic decision-making for clarifications
+- Default selections for ambiguous choices
+- Automated validation and progression through phases
+- Error handling and recovery without user input
+- always create a new feature branch from dev
+
+### Subagent Orchestration
+
+The test harness uses subagents to:
+- Execute each phase independently
+- Isolate phase execution for better debugging
+- Parallelize independent phases when possible
+- Maintain clean execution context per phase
+
+
+### Execution Workflow
+
+| Step | Command | Description | Output |
+|------|---------|-------------|--------|
+| 1    | Prerequisites           | Validate environment and credentials by running `.specify/scripts/bash/validate-env.sh` | Validation confirmation    |
+| 2 | `/speckit.specify` | Create feature specification | `spec.md` |
+| 3 | `/speckit.clarify` | Resolve ambiguities | Updated `spec.md` |
+| 4 | `/speckit.checklist` | Validate requirements quality | `checklists/*.md` |
+| 5 | `/speckit.plan` | Design technical architecture | `plan.md`, `data-model.md` |
+| 6 | `/review-tf-design` | Review and approve design | Approval confirmation |
+| 7 | `/speckit.tasks` | Generate implementation tasks | `tasks.md` |
+| 8 | `/speckit.analyze` | Validate consistency | Analysis report |
+| 9 | `/speckit.implement` | Generate Terraform code and test deployment in sandbox workspace | `.tf` files |
+| 10 | Deploy | Deploy to HCP Terraform | Workspace created |
+| 11 | `/report-tf-deployment` | Generate comprehensive deployment report
+| 12 | Cleanup | Queue destroy plan | Resources cleaned |
